@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <!--
   BigFix Fixlet Export
 
@@ -10,19 +10,20 @@
   Source   : bigfixm1_main @ BES-Root
 -->
 <BES xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="BES.xsd">
-  <Fixlet>
-    <Title>Run softwareupdate (Mac)</Title>
-    <Description><![CDATA[<DIV id=fixletMessage2 class=FixletMessage>
+	<Fixlet>
+		<Title>Run softwareupdate (macOS)</Title>
+		<Description><![CDATA[<DIV id=fixletMessage2 class=FixletMessage>
 <DIV id=paramFixletDescription>
 <P>This action runs softwareupdate on target macOS machine. Supplied username and password _must_ be for a user with a secure token.</P>
-<P>If supplied account does not have a secure token, fixlet will exit with exit code 30.</P></DIV><script>
+<P>If supplied account does not have a secure token, fixlet will exit with exit code 30.</P>
+<P>If no updates are detected, fixlet will exit with exit code 40.</P></DIV><script>
 loaded = false;
-var CODE_SITE_NAME = 'BES Support' ;
+var CODE_SITE_NAME = 'BES Support' ; 
 function loadScript (siteName, callback) {
 loaded = false;
 var relevanceQuery ='( value of it) of (mime fields of (bes fixlets whose ( name of it = "Parameterized Fixlet Library" and  name of site of it = \"' + siteName + '\" ))) whose (name of it = "vrt_utils.js")'
 var code = EvaluateRelevance(relevanceQuery);
-var head = document.getElementsByTagName("head")[0];
+var head = document.getElementsByTagName("head")[0]; 
 var script   = document.createElement("script");
 script.type  = "text/javascript";
 script.text = code;
@@ -30,11 +31,11 @@ head.appendChild(script);
 callback();
 }
 function scriptLoaded(){
-if (!loaded){
+if (!loaded){ 	
 if ( typeof FixletUtils !== 'undefined') {
 loaded = true;
 /*
-* Pleas Note: The following code will be moved to library with next publish of lib and user will have to only call method
+* Pleas Note: The following code will be moved to library with next publish of lib and user will have to only call method 	
 */
 var relQuery = "(messages of it) of bes fixlets whose (name of it = \"Parameterized Fixlet Library\" and ((name of it ) of site of it = \"" + CODE_SITE_NAME +"\" ))";
 var messages = EvaluateRelevance(relQuery);
@@ -43,29 +44,34 @@ var matches = regex.exec(messages);
 matches[1]=matches[1].replace(/<br>/gi,"");
 eval(matches[1]);
 FixletUtils.initFixletRender();
-} } }
+} } } 	
 loadScript(CODE_SITE_NAME, scriptLoaded);
-</script>
+</script> 
 <DIV class=FixletProperty></DIV></DIV>]]></Description>
-    <Relevance>mac of operating system</Relevance>
-    <Source>Internal</Source>
-    <SourceReleaseDate>2024-05-14</SourceReleaseDate>
-    <MIMEField>
-      <Name>parametermetadatatag</Name>
-      <Value>{    &quot;username&quot;: {     &quot;Name&quot;: &quot;adminUser&quot;,     &quot;Title&quot;: &quot;User:&quot;,     &quot;Description&quot;: &quot;Enter a username that has a secure token&quot;,     &quot;UIType&quot;: &quot;Textbox&quot;,     &quot;Required&quot;:&quot;1&quot;    },     &quot;oPassword&quot;: {     &quot;Name&quot;: &quot;adminUserPassword&quot;,     &quot;Title&quot;: &quot;Password:&quot;,     &quot;Description&quot;: &quot;Enter the password of a user with a secure token&quot;,     &quot;UIType&quot;: &quot;Textbox&quot;,     &quot;Required&quot;:&quot;1&quot;,     &quot;Encrypt&quot; : &quot;true&quot;,     &quot;SubUIType&quot; : &quot;Password&quot;    },    &quot;flags&quot;: {     &quot;Name&quot;: &quot;commands&quot;,     &quot;Title&quot;: &quot;Arguments: &quot;,     &quot;Description&quot;: &quot;Specify arguments for softwareupdate&quot;,     &quot;UIType&quot;: &quot;Select&quot;,     &quot;ValueType&quot;: &quot;specified&quot;,     &quot;Required&quot;:&quot;1&quot;,     &quot;Values&quot;: [&quot;--download&quot;, &quot;--install&quot;]    },    &quot;subFlags&quot;: {     &quot;Name&quot;: &quot;subcommands&quot;,     &quot;Title&quot;: &quot;Additional arguments: &quot;,     &quot;Description&quot;: &quot;Modify the behavior of the selected action&quot;,     &quot;UIType&quot;: &quot;select&quot;,     &quot;ValueType&quot;: &quot;specified&quot;,     &quot;Parent&quot;: &quot;commands&quot;,     &quot;Values&quot;:[      {&quot;key&quot;:&quot;--all&quot;, &quot;value&quot;:&quot;--all&quot;, &quot;parentValue&quot;:&quot;--install&quot;},      {&quot;key&quot;:&quot;--recommended&quot;, &quot;value&quot;:&quot;--recommended&quot;, &quot;parentValue&quot;:&quot;--install&quot;},      {&quot;key&quot;:&quot;--os-only&quot;, &quot;value&quot;:&quot;--os-only&quot;, &quot;parentValue&quot;:&quot;--install&quot;},           {&quot;key&quot;:&quot;--safari-only&quot;, &quot;value&quot;:&quot;--safari-only&quot;, &quot;parentValue&quot;:&quot;--install&quot;},      {&quot;key&quot;:&quot;--all&quot;, &quot;value&quot;:&quot;--all&quot;, &quot;parentValue&quot;:&quot;--download&quot;},      {&quot;key&quot;:&quot;--recommended&quot;, &quot;value&quot;:&quot;--recommended&quot;, &quot;parentValue&quot;:&quot;--download&quot;},      {&quot;key&quot;:&quot;--os-only&quot;, &quot;value&quot;:&quot;--os-only&quot;, &quot;parentValue&quot;:&quot;--download&quot;},           {&quot;key&quot;:&quot;--safari-only&quot;, &quot;value&quot;:&quot;--safari-only&quot;, &quot;parentValue&quot;:&quot;--download&quot;}           ]    },   &quot;scan&quot;: {     &quot;Name&quot;: &quot;scan&quot;,     &quot;Title&quot;: &quot;Scan: &quot;,     &quot;Description&quot;: &quot;Specify if softwareupdate should scan for updates before running&quot;,     &quot;UIType&quot;: &quot;Select&quot;,     &quot;ValueType&quot;: &quot;specified&quot;,     &quot;Values&quot;:[      {&quot;key&quot;:&quot;Yes&quot;, &quot;value&quot;:&quot;&quot;},      {&quot;key&quot;:&quot;No&quot;, &quot;value&quot;:&quot;--no-scan&quot;}          ]    },    &quot;reboot&quot;: {     &quot;Name&quot;: &quot;restart&quot;,     &quot;Title&quot;: &quot;Restart automatically: &quot;,     &quot;Description&quot;: &quot;Select whether or not to automatically restart once action is complete&quot;,     &quot;UIType&quot;: &quot;select&quot;,     &quot;ValueType&quot;: &quot;specified&quot;,     &quot;Parent&quot;: &quot;commands&quot;,     &quot;Values&quot;:[      {&quot;key&quot;:&quot;Yes&quot;, &quot;value&quot;:&quot;--restart&quot;, &quot;parentValue&quot;:&quot;--install&quot;},      {&quot;key&quot;:&quot;No&quot;, &quot;value&quot;:&quot;&quot;, &quot;parentValue&quot;:&quot;--install&quot;},      {&quot;key&quot;:&quot;&lt;No reboot options for --download&gt;&quot;, &quot;value&quot;:&quot;&quot;, &quot;parentValue&quot;:&quot;--download&quot;}          ]    }    }</Value>
-    </MIMEField>
-    <MIMEField>
-      <Name>x-fixlet-modification-time</Name>
-      <Value>Mon, 03 Jun 2024 19:04:30 +0000</Value>
-    </MIMEField>
-    <Domain>BESC</Domain>
-    <DefaultAction ID="Action1">
-      <Description>
-        <PreLink>Click </PreLink>
-        <Link>here</Link>
-        <PostLink> to deploy this action.</PostLink>
-      </Description>
-      <ActionScript MIMEType="application/x-Fixlet-Windows-Shell"><![CDATA[parameter "mainSWDLogFolder" = "{parent folder of client folder of current site}/__Global/SWDDeployData"
+		<Relevance>mac of operating system</Relevance>
+		<Category></Category>
+		<Source>Internal</Source>
+		<SourceID></SourceID>
+		<SourceReleaseDate>2024-05-14</SourceReleaseDate>
+		<SourceSeverity></SourceSeverity>
+		<CVENames></CVENames>
+		<SANSID></SANSID>
+		<MIMEField>
+			<Name>parametermetadatatag</Name>
+			<Value><![CDATA[{        "username": {          "Name": "adminUser",          "Title": "User:",          "Description": "Enter a username that has a secure token",          "UIType": "Textbox",          "Required":"1"        },         "oPassword": {          "Name": "adminUserPassword",          "Title": "Password:",          "Description": "Enter the password of a user with a secure token",          "UIType": "Textbox",          "Required":"1",          "Encrypt" : "true",          "SubUIType" : "Password"        },        "flags": {          "Name": "commands",          "Title": "Arguments: ",          "Description": "Specify arguments for softwareupdate",          "UIType": "Select",          "ValueType": "specified",          "Required":"1",          "Values": ["--download", "--install"]        },        "subFlags": {          "Name": "subcommands",          "Title": "Additional arguments: ",          "Description": "Modify the behavior of the selected action. If you'd like to specify the update, override and enter manually.",          "UIType": "select",          "ValueType": "specified",          "Parent": "commands",        "Override": "true",     "Values":[            {"key":"--all", "value":"--all", "parentValue":"--install"},            {"key":"--recommended", "value":"--recommended", "parentValue":"--install"},            {"key":"--os-only", "value":"--os-only", "parentValue":"--install"},                 {"key":"--safari-only", "value":"--safari-only", "parentValue":"--install"},            {"key":"--all", "value":"--all", "parentValue":"--download"},            {"key":"--recommended", "value":"--recommended", "parentValue":"--download"},            {"key":"--os-only", "value":"--os-only", "parentValue":"--download"},                 {"key":"--safari-only", "value":"--safari-only", "parentValue":"--download"}                ]        },       "scan": {          "Name": "scan",          "Title": "Scan: ",          "Description": "Specify if softwareupdate should scan for updates before running",          "UIType": "Select",          "ValueType": "specified",          "Values":[            {"key":"Yes", "value":""},            {"key":"No", "value":"--no-scan"}               ]        },        "reboot": {          "Name": "restart",          "Title": "Restart automatically: ",          "Description": "Select whether or not to automatically restart once action is complete",          "UIType": "select",          "ValueType": "specified",          "Parent": "commands",          "Values":[            {"key":"Yes", "value":"--restart", "parentValue":"--install"},            {"key":"No", "value":"", "parentValue":"--install"},            {"key":"<No reboot options for --download>", "value":" ", "parentValue":"--download"}               ]        },        "warn": {          "Name": "warn",          "Title": "Warn user their computer will be restarting soon: ",          "Description": "Choose if user should see a message that their computer will restart soon",          "UIType": "select",          "ValueType": "specified",          "Parent": "restart",          "Values":[            {"key":"Yes", "value":"1", "parentValue":"--restart"},            {"key":"No", "value":"0", "parentValue":"--restart"},            {"key":"<Reboot not selected>", "value":"", "parentValue":" "}               ]        },     "warnTitle": {          "Name": "warnTitle",          "Title": "Title of warning to user: ",          "Description": "If reboot is selected, users will see the following message until their computer reboots",          "UIType": "Textbox",          "Default": "Updates are installing"      },        "warnMessage": {          "Name": "warnMessage",          "Title": "User warning content: ",          "Description": "If reboot is selected, users will see the following message until their computer reboots",          "UIType": "textArea",          "Default": "Save your work. Your computer will be restarting soon to install important updates."      }         }]]></Value>
+		</MIMEField>
+		<MIMEField>
+			<Name>x-fixlet-modification-time</Name>
+			<Value>Sun, 02 Nov 2025 20:35:25 +0000</Value>
+		</MIMEField>
+		<Domain>BESC</Domain>
+		<DefaultAction ID="Action1">
+			<Description>
+				<PreLink>Click </PreLink>
+				<Link>here</Link>
+				<PostLink> to deploy this action.</PostLink>
+			</Description>
+			<ActionScript MIMEType="application/x-Fixlet-Windows-Shell"><![CDATA[parameter "mainSWDLogFolder" = "{parent folder of client folder of current site}/__Global/SWDDeployData"
 folder create "{parameter "mainSWDLogFolder"}"
 parameter "logFile" = "SWD_DeploymentResults.log"
 
@@ -75,12 +81,13 @@ wait sh -c "echo '' >> '{parameter "mainSWDLogFolder"}/{parameter "logFile"}'"
 wait sh -c "echo $(date +%Y_%m_%d' '%T) >> '{parameter "mainSWDLogFolder"}/{parameter "logFile"}'"
 wait sh -c "echo Action ID: {id of active action} >> '{parameter "mainSWDLogFolder"}/{parameter "logFile"}'"
 
-parameter "updateCommand" = "softwareupdate {parameter "commands"} {parameter "subcommands"} {parameter "restart"} {parameter "scan"} --user {parameter "adminUser"} --stdinpass --agree-to-license --force"
+parameter "updateCommand" = "softwareupdate {parameter "commands"} '{parameter "subcommands"}' {parameter "restart"} {parameter "scan"} --user {parameter "adminUser"} --stdinpass --agree-to-license --force"
 
 delete __createfile
 delete "__Download/{parameter "scriptName"}"
 createfile until _end_
 #!/bin/zsh
+autoload is-at-least
 echo "Running: {parameter "updateCommand"}" >> '{parameter "mainSWDLogFolder"}/{parameter "logFile"}'
 adminUser="{parameter "adminUser" of action}"
 precheck=$(sysadminctl -secureTokenStatus $adminUser 2>&1)
@@ -94,6 +101,14 @@ else
         echo "Error checking $adminUser secure token status" >> '{parameter "mainSWDLogFolder"}/{parameter "logFile"}'
         exit 31
 fi
+
+latestDetectedUpdate=$(softwareupdate --list-full-installers | grep "Deferred: NO" | awk -F '[,:] ' '/Version/ {{ print $4; exit }')
+currentOS=$(sw_vers -productVersion)
+if is-at-least "$latestDetectedUpdate" "$currentOS"; then
+	echo "No available updates detected. Exiting early." >> '{parameter "mainSWDLogFolder"}/{parameter "logFile"}'
+	exit 40
+fi
+
 _end_
 copy "__createfile" "__Download/{parameter "scriptName"}"
 wait chmod +x "__Download/{parameter "scriptName"}"
@@ -108,6 +123,38 @@ parameter "error2" = "{exit code of action}"
 wait sh -c "echo Return Code: {parameter "error2"} >> '{parameter "mainSWDLogFolder"}/{parameter "logFile"}'"
 endif
 
+parameter "scriptName2" = "canary.sh"
+
+delete __createfile
+delete "__Download/{parameter "scriptName2"}"
+createfile until _end_
+#!/bin/zsh
+if [ "{parameter "warn"}" != "1" ]; then
+	exit 0
+fi
+
+alertTitle="{concatenation of matches(regex("[^%22]")) of parameter "warnTitle"}"
+alertMessage="{concatenation of matches(regex("[^%22]")) of parameter "warnMessage"}"
+
+/usr/bin/log stream --timeout 600 --predicate "processImagePath Contains[c] 'softwareupdate'" | grep -m 3 "phase:UPDATE_BRAIN"
+activity=$?
+
+loggedInUser=$( echo "show State:/Users/ConsoleUser" | scutil | awk '/Name :/ && ! /loginwindow/ {{ print $3 }' )
+
+if [ "$loggedInUser" != "" ]; then
+	if [ "$activity" -eq 0 ]; then 
+		osascript -e "on run(argv)" -e "return display alert item 1 of argv message item 2 of argv as critical" -e "end" -- "$alertTitle" "$alertMessage" > /dev/null 2>&1 &
+	else
+		osascript -e "on run(argv)" -e "return display alert item 1 of argv message item 2 of argv as critical" -e "end" -- "Updates failed to begin" "We'll try again soon" > /dev/null 2>&1 &
+	fi
+fi
+_end_
+copy "__createfile" "__Download/{parameter "scriptName2"}"
+wait chmod +x "__Download/{parameter "scriptName2"}"
+wait /bin/zsh "__Download/{parameter "scriptName2"}"
+delete __createfile
+delete "__Download/{parameter "scriptName2"}"
+
 if {parameter "error" != "0"}
 wait sh -c "echo Return Code: {parameter "error"} >> '{parameter "mainSWDLogFolder"}/{parameter "logFile"}'"
 exit {parameter "error"}
@@ -115,7 +162,7 @@ endif
 
 exit {parameter "error2"}
 ]]></ActionScript>
-      <SuccessCriteria Option="RunToCompletion"></SuccessCriteria>
-    </DefaultAction>
-  </Fixlet>
+			<SuccessCriteria Option="RunToCompletion"></SuccessCriteria>
+		</DefaultAction>
+	</Fixlet>
 </BES>

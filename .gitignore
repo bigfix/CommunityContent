@@ -218,3 +218,6 @@ __marimo__/
 .streamlit/secrets.toml
 
 .claude/settings.local.json
+
+# macOS stuff
+**/.DS_Store
